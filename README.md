@@ -23,3 +23,6 @@ Built to convert local traffic into phone calls and quote requests with zero fra
 ## Connecting the Quote Form
 
 By default, the estimate form runs in demo mode and displays a confirmation message on submit. To receive real leads in production, connect the `<form id="lead-form">` to a form backend such as Formspree, Web3Forms, or Netlify Forms.
+
+## Live Demo
+Visit https://service-business-template-lac.vercel.app/ to view a live demo of the template.
