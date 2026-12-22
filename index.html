@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">Local Service Business | [City], [State]</title>
+  <meta id="meta-desc" name="description" content="Fast, reliable local service in [City], [State]. Call today for a free estimate." />
+  <script id="schema-json" type="application/ld+json"></script>
+  <style>
+    :root {
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --dark: #0f172a;
+      --dark-card: #1e293b;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1024px; margin: 0 auto; gap: 12px; }
+    .brand-name { font-weight: 800; font-size: 1.15rem; color: var(--text); display: block; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: 0.15s ease; font-size: 0.95rem; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+    .hero { background: var(--dark); color: #fff; padding: 56px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+    .hero h1 { font-size: 2.25rem; line-height: 1.18; font-weight: 800; margin-bottom: 16px; }
+    .hero p.sub { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions .btn { padding: 15px 24px; font-size: 1.05rem; }
+    .rating { margin-top: 18px; color: #fbbf24; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .hero-card { background: var(--dark-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; }
+    .hero-card h3 { font-size: 1.1rem; margin-bottom: 14px; color: #f8fafc; }
+    .trust-list { list-style: none; display: grid; gap: 12px; color: #cbd5e1; font-size: 0.95rem; }
+    .trust-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .check-icon { color: #34d399; flex-shrink: 0; margin-top: 3px; }
+
+    section.pad { padding: 56px 0; }
+    .sec-head { text-align: center; margin-bottom: 36px; }
+    .sec-head h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 0; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    .photo-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .photo-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .photo-caption { padding: 12px 16px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+    .reviews-wrap { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .review-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .stars { display: inline-flex; gap: 2px; color: #f59e0b; margin-bottom: 10px; }
+    .review-text { font-style: italic; color: #334155; font-size: 0.95rem; margin-bottom: 10px; }
+    .review-author { font-weight: 700; font-size: 0.82rem; color: var(--text); }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+    .pill { background: #f1f5f9; color: #334155; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .hours-box { border-top: 1px solid var(--border); padding-top: 16px; }
+    .hours-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+    .hours-val { font-weight: 700; margin-top: 4px; font-size: 0.95rem; }
+
+    form { display: grid; gap: 14px; margin-top: 16px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    #form-status { font-size: 0.88rem; font-weight: 600; text-align: center; margin-top: 4px; }
+
+    footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 32px 20px; font-size: 0.88rem; }
+    footer strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    @media (max-width: 768px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.75rem; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    // TEMPLATE
+    const SITE_CONFIG = {
+      businessName: "Sample Company",
+      tradeCategory: "Sample Work Type",
+      city: "[CITY]",
+      state: "[STATE]",
+      phoneDisplay: "(999) 999-9999",
+      phoneRaw: "+19999999999",
+      badgeText: "24/7 Emergency Service - Locally Owned",
+      headline: "Fast, Honest Service You Can Count On",
+      subheadline: "Upfront pricing, fast response times, and quality workmanship across the County. Call now or request a free estimate.",
+      ratingText: "4.9 Rated by customers",
+      hoursText: "Mon-Sat: 7:00 AM - 7:00 PM (24/7 Emergency Dispatch)",
+      accentHex: "#2563eb",
+      accentHoverHex: "#1d4ed8",
+      highlights: [
+        "Locally owned & operated right here in the County",
+        "Fast same-day & emergency response times",
+        "Honest, upfront estimates with zero hidden fees",
+        "Licensed, insured, and respectful of your property"
+      ],
+      services: [
+        { title: "Emergency Repairs", desc: "Rapid response when things break unexpectedly - day, night, or weekend." },
+        { title: "Routine Maintenance", desc: "Prevent costly breakdowns with thorough seasonal inspections and tune-ups." },
+        { title: "Full Replacements", desc: "Clean, code-compliant installations backed by honest upfront quotes." },
+        { title: "Free On-Site Estimates", desc: "No hidden fees or high-pressure sales - just straightforward answers." }
+      ],
+      // Save images to project folder, edit filenames below to match
+      photos: [
+        { src: "job1.jpg", caption: "Recent local service call in [City], [State]" },
+        { src: "job2.jpg", caption: "Clean installation & full system inspection" },
+        { src: "job3.jpg", caption: "Equipped and ready for Madison County dispatches" }
+      ],
+      reviews: [
+        { author: "Jane D.", text: "Showed up right on time, explained the issue clearly, and fixed it for half what another company quoted." },
+        { author: "John S.", text: "Very professional and left the workspace better than they found it. I think we've found our new go-to guys!" }
+      ],
+      serviceAreas: ["City", "Town", "Area", "etc."]
+    };
+  </script>
+
+  <header>
+    <div class="nav-inner">
+      <div>
+        <span id="nav-name" class="brand-name"></span>
+        <span id="nav-sub" class="brand-sub"></span>
+      </div>
+      <a id="nav-call-btn" href="tel:+19999999999" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Call <span id="nav-phone"></span></span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span id="hero-badge" class="badge"></span>
+        <h1 id="hero-headline"></h1>
+        <p id="hero-subheadline" class="sub"></p>
+        <div class="hero-actions">
+          <a id="hero-call-btn" href="tel:+19999999999" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Call <span id="hero-phone"></span></span>
+          </a>
+          <a href="#quote-form" class="btn btn-secondary">Get a Free Estimate</a>
+        </div>
+        <p class="rating">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span id="hero-rating"></span>
+        </p>
+      </div>
+      <div class="hero-card">
+        <h3>Why Local Homeowners Choose Us</h3>
+        <ul id="highlights-list" class="trust-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Our Services</h2>
+        <p>Reliable, straightforward work done right the first time.</p>
+      </div>
+      <div id="services-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <section id="gallery-section" class="pad" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Recent Work</h2>
+        <p>A look at recent jobs completed for local customers.</p>
+      </div>
+      <div id="photos-grid" class="grid-3"></div>
+    </div>
+  </section>
+
+  <section class="pad reviews-wrap">
+    <div class="container">
+      <div class="sec-head">
+        <h2>What Local Customers Say</h2>
+      </div>
+      <div id="reviews-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <section class="pad">
+    <div class="container grid-2">
+      <div class="card">
+        <h3>Areas We Serve</h3>
+        <p>Proudly serving homeowners and businesses across [County] & surrounding communities:</p>
+        <div id="areas-list" class="pill-wrap"></div>
+        <div class="hours-box">
+          <div class="hours-label">Hours of Operation</div>
+          <div id="hours-display" class="hours-val"></div>
+        </div>
+      </div>
+
+      <div id="quote-form" class="card">
+        <h3>Request a Free Estimate</h3>
+        <p>Fill this out and we will call or text you right back.</p>
+        <form id="lead-form">
+          <div>
+            <label>Your Name</label>
+            <input type="text" name="name" required placeholder="John Doe" />
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required placeholder="(999) 999-9999" />
+          </div>
+          <div>
+            <label>Service Needed</label>
+            <select id="service-select" name="service"></select>
+          </div>
+          <div>
+            <label>How Can We Help?</label>
+            <textarea name="message" rows="3" placeholder="Briefly describe what you need..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Request</button>
+          <p id="form-status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong id="footer-copy"></strong>
+    <span id="footer-sub"></span>
+  </footer>
+
+  <script>
+    const CHECK_SVG = `<svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const STAR_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+
+    document.documentElement.style.setProperty("--accent", SITE_CONFIG.accentHex);
+    document.documentElement.style.setProperty("--accent-hover", SITE_CONFIG.accentHoverHex);
+
+    document.getElementById("meta-title").textContent = `${SITE_CONFIG.businessName} | ${SITE_CONFIG.tradeCategory} in ${SITE_CONFIG.city}, ${SITE_CONFIG.state}`;
+    document.getElementById("meta-desc").setAttribute("content", SITE_CONFIG.subheadline);
+    document.getElementById("nav-name").textContent = SITE_CONFIG.businessName;
+    document.getElementById("nav-sub").textContent = `${SITE_CONFIG.tradeCategory} - ${SITE_CONFIG.city}, ${SITE_CONFIG.state}`;
+    document.getElementById("nav-phone").textContent = SITE_CONFIG.phoneDisplay;
+    document.getElementById("hero-phone").textContent = SITE_CONFIG.phoneDisplay;
+    document.getElementById("hero-badge").textContent = SITE_CONFIG.badgeText;
+    document.getElementById("hero-headline").textContent = SITE_CONFIG.headline;
+    document.getElementById("hero-subheadline").textContent = SITE_CONFIG.subheadline;
+    document.getElementById("hero-rating").textContent = SITE_CONFIG.ratingText;
+    document.getElementById("hours-display").textContent = SITE_CONFIG.hoursText;
+    document.getElementById("footer-copy").textContent = `${SITE_CONFIG.businessName} - ${SITE_CONFIG.phoneDisplay}`;
+    document.getElementById("footer-sub").textContent = `Serving ${SITE_CONFIG.city}, ${SITE_CONFIG.state} & Surrounding Areas`;
+
+    document.getElementById("nav-call-btn").href = `tel:${SITE_CONFIG.phoneRaw}`;
+    document.getElementById("hero-call-btn").href = `tel:${SITE_CONFIG.phoneRaw}`;
+
+    document.getElementById("highlights-list").innerHTML = SITE_CONFIG.highlights
+      .map(item => `<li>${CHECK_SVG}<span>${item}</span></li>`)
+      .join("");
+
+    document.getElementById("services-grid").innerHTML = SITE_CONFIG.services
+      .map(s => `<div class="card"><h3>${s.title}</h3><p>${s.desc}</p></div>`)
+      .join("");
+
+    document.getElementById("service-select").innerHTML = SITE_CONFIG.services
+      .map(s => `<option value="${s.title}">${s.title}</option>`)
+      .join("");
+
+    const gallerySection = document.getElementById("gallery-section");
+    if (SITE_CONFIG.photos && SITE_CONFIG.photos.length > 0) {
+      document.getElementById("photos-grid").innerHTML = SITE_CONFIG.photos
+        .map(p => `<div class="photo-card"><img src="${p.src}" alt="${p.caption}" onerror="this.parentElement.style.display='none'" /><div class="photo-caption">${p.caption}</div></div>`)
+        .join("");
+    } else {
+      gallerySection.style.display = "none";
+    }
+
+    document.getElementById("reviews-grid").innerHTML = SITE_CONFIG.reviews
+      .map(r => `<div class="review-card"><div class="stars">${STAR_SVG.repeat(5)}</div><p class="review-text">"${r.text}"</p><div class="review-author">- ${r.author}</div></div>`)
+      .join("");
+
+    document.getElementById("areas-list").innerHTML = SITE_CONFIG.serviceAreas
+      .map(city => `<span class="pill">${city}, ${SITE_CONFIG.state}</span>`)
+      .join("");
+
+    document.getElementById("schema-json").textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": SITE_CONFIG.businessName,
+      "telephone": SITE_CONFIG.phoneRaw,
+      "areaServed": SITE_CONFIG.serviceAreas
+    });
+
+    document.getElementById("lead-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("form-status");
+      status.style.color = "#059669";
+      status.textContent = "Demo Preview: When live, this sends the lead straight to the owner's email & phone!";
+    });
+  </script>
+</body>
+</html>
